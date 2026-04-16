@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RoleScout.AI — Smart Job Search for Professionals</title>
+<meta name="description" content="Find healthcare IT, technology, leadership, finance, and federal jobs — before they hit the big boards. Powered by Role Intelligence."/>
+<meta property="og:title" content="RoleScout.AI — Smart Job Search"/>
+<meta property="og:url" content="https://rolescout.ai"/>
+<link rel="canonical" href="https://rolescout.ai"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ── Reset & Tokens ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0a1f3c;--navy2:#0d2d52;--navy3:#071628;
+  --teal:#0bbfb8;--teal2:#08a09a;
+  --light:#f0f5fa;--white:#fff;
+  --slate:#64748b;--border:#dde6f0;--text:#0f172a;
+  --warn:#f59e0b;--err:#ef4444;--green:#22c55e;
+  --accent:var(--teal);/* overridden per niche */
+  --fd:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+  --r:12px;--rl:18px;--rp:99px;
+  --sh:0 2px 16px rgba(10,31,60,.07);
+  --shl:0 8px 32px rgba(10,31,60,.13);
+  --sidebar:240px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--light);color:var(--text);overflow-x:hidden}
+button{cursor:pointer;font-family:var(--fb);border:none;background:none}
+a{text-decoration:none;color:inherit}
+input,select,textarea{font-family:var(--fb)}
+::placeholder{color:#94a3b8}
+
+/* ── Animations ─────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes slideIn{from{transform:translateX(-16px);opacity:0}to{transform:translateX(0);opacity:1}}
+.fu{animation:fadeUp .5s ease both}
+.fi{animation:fadeIn .3s ease both}
+.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}
+.d4{animation-delay:.24s}.d5{animation-delay:.3s}
+
+/* ── Niche accent classes ────────────────────────── */
+.niche-healthcare{--accent:#0bbfb8;--accent-bg:rgba(11,191,184,.1);--accent-border:rgba(11,191,184,.25)}
+.niche-technology{--accent:#6366f1;--accent-bg:rgba(99,102,241,.1);--accent-border:rgba(99,102,241,.25)}
+.niche-leadership{--accent:#f59e0b;--accent-bg:rgba(245,158,11,.1);--accent-border:rgba(245,158,11,.25)}
+.niche-finance{--accent:#10b981;--accent-bg:rgba(16,185,129,.1);--accent-border:rgba(16,185,129,.25)}
+.niche-federal{--accent:#e94560;--accent-bg:rgba(233,69,96,.1);--accent-border:rgba(233,69,96,.25)}
+
+/* ── Screens ─────────────────────────────────────── */
+.screen{display:none}
+.screen.active{display:block}
+#screen-landing{display:block}
+
+/* ════════════════════════════════════════════════
+   LANDING
+════════════════════════════════════════════════ */
+.ln-nav{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 5vw;
+  background:rgba(7,22,40,.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.06)
+}
+.ln-logo{display:flex;align-items:center;gap:9px}
+.ln-logo-name{font-family:var(--fd);font-size:19px;color:#fff;letter-spacing:-.5px}
+.ln-logo-tld{color:var(--teal);font-family:var(--fd)}
+.ln-logo-badge{font-size:9px;font-weight:700;color:var(--teal);background:rgba(11,191,184,.12);border:1px solid rgba(11,191,184,.25);border-radius:5px;padding:2px 7px;text-transform:uppercase;letter-spacing:.6px}
+.ln-nav-links{display:flex;align-items:center;gap:24px}
+.ln-nav-link{font-size:13px;font-weight:600;color:rgba(255,255,255,.5);transition:color .15s}
+.ln-nav-link:hover{color:#fff}
+.ln-nav-cta{background:var(--teal);color:var(--navy);font-weight:700;font-size:13px;border-radius:10px;padding:9px 20px;transition:transform .15s,box-shadow .15s}
+.ln-nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(11,191,184,.38)}
+
+.ln-hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:100px 5vw 80px;
+  background:linear-gradient(158deg,var(--navy3) 0%,var(--navy2) 55%,#0a2a4a 100%);
+  position:relative;overflow:hidden
+}
+.ln-hero-g1{position:absolute;top:-200px;right:-150px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(11,191,184,.13) 0%,transparent 68%);pointer-events:none}
+.ln-hero-g2{position:absolute;bottom:-150px;left:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(11,191,184,.07) 0%,transparent 68%);pointer-events:none}
+.ln-hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1200px;margin:0 auto;width:100%;position:relative;z-index:1}
+.ln-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(11,191,184,.1);border:1px solid rgba(11,191,184,.22);border-radius:var(--rp);padding:6px 15px;margin-bottom:22px;font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.6px}
+.ln-kicker-dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.ln-hero h1{font-family:var(--fd);font-size:clamp(32px,4.8vw,56px);color:#fff;line-height:1.08;letter-spacing:-1.5px;margin-bottom:18px}
+.ln-hero h1 em{color:var(--teal);font-style:normal}
+.ln-hero-sub{font-size:clamp(14px,1.6vw,17px);color:rgba(255,255,255,.58);line-height:1.78;max-width:500px;margin-bottom:32px}
+.ln-hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--navy);font-weight:700;font-size:15px;border-radius:12px;padding:13px 26px;transition:transform .15s,box-shadow .15s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(11,191,184,.42)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);color:#fff;font-weight:600;font-size:15px;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:13px 26px;transition:background .15s}
+.btn-ghost:hover{background:rgba(255,255,255,.13)}
+
+/* Niche pills on landing */
+.ln-niches{display:flex;gap:8px;flex-wrap:wrap}
+.ln-niche-pill{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--rp);padding:7px 14px;font-size:12px;font-weight:600;color:rgba(255,255,255,.7);transition:background .15s,border-color .15s}
+.ln-niche-pill:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3)}
+
+/* Hero mockup */
+.ln-mockup{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:20px;backdrop-filter:blur(14px)}
+.ln-mockup-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ln-mockup-title{font-family:var(--fd);font-size:13px;color:#fff}
+.ln-mockup-badge{font-size:10px;font-weight:700;color:var(--teal);background:rgba(11,191,184,.14);border-radius:5px;padding:2px 7px}
+.ln-mjob{background:rgba(255,255,255,.07);border-radius:11px;padding:13px;margin-bottom:8px;border:1px solid rgba(255,255,255,.07)}
+.ln-mjob-t{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px}
+.ln-mjob-m{display:flex;align-items:center;gap:8px}
+.ln-mjob-co{font-size:11px;color:rgba(255,255,255,.48)}
+.ln-mjob-tag{font-size:10px;font-weight:700;color:var(--teal);background:rgba(11,191,184,.13);border-radius:4px;padding:1px 6px}
+
+/* Landing sections */
+.ln-sec{padding:86px 5vw}
+.ln-sec-light{background:#fff}
+.ln-sec-gray{background:var(--light)}
+.ln-sec-dark{background:linear-gradient(140deg,var(--navy3),var(--navy2))}
+.ln-sec-hd{text-align:center;margin-bottom:52px}
+.ln-sec-kicker{display:inline-block;font-size:10px;font-weight:700;color:var(--teal2);background:rgba(11,191,184,.1);border-radius:var(--rp);padding:4px 14px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.ln-sec-kicker-light{color:rgba(255,255,255,.5);background:rgba(255,255,255,.08)}
+.ln-sec-title{font-family:var(--fd);font-size:clamp(24px,3.2vw,36px);color:var(--navy);letter-spacing:-.8px;line-height:1.14}
+.ln-sec-title-light{color:#fff}
+.ln-sec-sub{font-size:15px;color:var(--slate);margin-top:12px;max-width:460px;margin-inline:auto;line-height:1.72}
+.ln-sec-sub-light{color:rgba(255,255,255,.5)}
+
+/* Niches grid */
+.niches-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.niche-card{border-radius:var(--rl);padding:26px 22px;border:1.5px solid var(--border);background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer}
+.niche-card:hover{transform:translateY(-3px);box-shadow:var(--shl)}
+.niche-card-icon{font-size:28px;margin-bottom:12px}
+.niche-card-title{font-family:var(--fd);font-size:16px;color:var(--navy);margin-bottom:6px}
+.niche-card-text{font-size:12px;color:var(--slate);line-height:1.65}
+.niche-card-count{font-size:11px;font-weight:700;margin-top:10px;padding:3px 10px;border-radius:var(--rp);display:inline-block}
+
+/* Why cards */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1100px;margin:0 auto}
+.why-card{border:1.5px solid var(--border);border-radius:var(--rl);padding:26px 20px;background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s}
+.why-card:hover{transform:translateY(-3px);box-shadow:var(--shl);border-color:var(--teal)}
+.why-icon{font-size:28px;margin-bottom:12px}
+.why-title{font-family:var(--fd);font-size:16px;color:var(--navy);margin-bottom:8px}
+.why-text{font-size:13px;color:var(--slate);line-height:1.7}
+
+/* Pricing */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:860px;margin:0 auto}
+.pc{background:#fff;border:1.5px solid var(--border);border-radius:var(--rl);padding:30px 24px}
+.pc.featured{border-color:var(--teal);position:relative}
+.pc.featured::before{content:'Most Popular';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--teal);color:var(--navy);font-size:10px;font-weight:700;padding:3px 14px;border-radius:var(--rp);white-space:nowrap}
+.pc-tier{font-size:10px;font-weight:700;color:var(--teal2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.pc-price{font-family:var(--fd);font-size:34px;color:var(--navy);letter-spacing:-1px;margin-bottom:4px}
+.pc-price span{font-size:13px;font-weight:500;color:var(--slate)}
+.pc-desc{font-size:12px;color:var(--slate);margin-bottom:18px;line-height:1.6}
+.pc-features{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.pc-features li{font-size:12px;color:var(--text);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.pc-features li::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0;margin-top:1px}
+.pc-features li.dim::before{color:#94a3b8}
+.pc-features li.dim{color:#94a3b8}
+.pc-btn{width:100%;padding:11px;border-radius:10px;font-weight:700;font-size:14px;transition:transform .15s,box-shadow .15s}
+.pc-btn.main{background:var(--teal);color:var(--navy)}
+.pc-btn.main:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(11,191,184,.35)}
+.pc-btn.out{background:transparent;color:var(--navy);border:1.5px solid var(--border)}
+.pc-btn.out:hover{border-color:var(--teal)}
+.pc-limit-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(11,191,184,.1);border:1px solid rgba(11,191,184,.2);border-radius:var(--rp);padding:3px 10px;font-size:10px;font-weight:700;color:var(--teal2);margin-bottom:14px}
+
+/* Waitlist */
+.wl-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.wl-input{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:12px 18px;font-size:14px;width:280px;outline:none;transition:border-color .15s}
+.wl-input::placeholder{color:rgba(255,255,255,.32)}
+.wl-input:focus{border-color:var(--teal)}
+.wl-btn{background:var(--teal);color:var(--navy);font-weight:700;font-size:14px;border-radius:10px;padding:12px 24px;transition:transform .15s}
+.wl-btn:hover{transform:translateY(-1px)}
+.wl-success{display:none;background:rgba(11,191,184,.12);border:1px solid rgba(11,191,184,.3);border-radius:12px;padding:14px 22px;color:var(--teal);font-weight:600;font-size:14px;max-width:400px;margin:0 auto 14px}
+.wl-note{font-size:12px;color:rgba(255,255,255,.28)}
+
+/* Footer */
+.ln-footer{background:var(--navy3);padding:48px 5vw 28px;border-top:1px solid rgba(255,255,255,.06)}
+.ln-footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;margin-bottom:36px}
+.ln-footer-brand-name{font-family:var(--fd);font-size:17px;color:#fff;margin-bottom:4px}
+.ln-footer-brand-url{font-size:12px;color:var(--teal);font-weight:600;margin-bottom:8px}
+.ln-footer-brand-desc{font-size:12px;color:rgba(255,255,255,.3);max-width:200px;line-height:1.7}
+.ln-footer-col-t{font-size:10px;font-weight:700;color:rgba(255,255,255,.34);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.ln-footer-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ln-footer-links li a{font-size:13px;color:rgba(255,255,255,.44);transition:color .15s}
+.ln-footer-links li a:hover{color:#fff}
+.ln-footer-btm{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.ln-footer-copy{font-size:12px;color:rgba(255,255,255,.22)}
+.ln-footer-domain{font-size:12px;color:var(--teal);font-weight:700}
+
+/* ════════════════════════════════════════════════
+   ONBOARDING
+════════════════════════════════════════════════ */
+#screen-onboard{min-height:100vh;background:linear-gradient(158deg,var(--navy3),var(--navy2));display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.ob-card{background:#fff;border-radius:24px;padding:36px 32px;max-width:560px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,.2)}
+.ob-step{font-size:11px;font-weight:700;color:var(--teal2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.ob-title{font-family:var(--fd);font-size:24px;color:var(--navy);letter-spacing:-.5px;margin-bottom:8px;line-height:1.2}
+.ob-sub{font-size:14px;color:var(--slate);margin-bottom:28px;line-height:1.65}
+.ob-niches{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
+.ob-niche{border:2px solid var(--border);border-radius:14px;padding:16px 14px;cursor:pointer;transition:border-color .15s,background .15s;text-align:left;display:flex;align-items:flex-start;gap:12px}
+.ob-niche.selected{border-color:var(--accent);background:var(--accent-bg)}
+.ob-niche-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+.ob-niche-name{font-family:var(--fd);font-size:14px;color:var(--navy);margin-bottom:2px}
+.ob-niche-desc{font-size:11px;color:var(--slate);line-height:1.5}
+.ob-continue{width:100%;background:var(--navy);color:#fff;font-weight:700;font-size:15px;border-radius:12px;padding:14px;transition:background .15s;margin-top:4px}
+.ob-continue:disabled{opacity:.35}
+.ob-continue:not(:disabled):hover{background:var(--navy2)}
+.ob-plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.ob-plan{border:2px solid var(--border);border-radius:14px;padding:16px 12px;cursor:pointer;transition:border-color .15s,background .15s;text-align:center}
+.ob-plan.selected{border-color:var(--teal);background:rgba(11,191,184,.06)}
+.ob-plan-name{font-family:var(--fd);font-size:14px;color:var(--navy);margin-bottom:3px}
+.ob-plan-price{font-size:12px;font-weight:700;color:var(--teal2);margin-bottom:6px}
+.ob-plan-limit{font-size:11px;color:var(--slate);background:var(--light);border-radius:var(--rp);padding:2px 8px;display:inline-block}
+.ob-progress{display:flex;gap:6px;justify-content:center;margin-bottom:24px}
+.ob-prog-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background .2s}
+.ob-prog-dot.active{background:var(--teal)}
+.ob-back{font-size:13px;color:var(--slate);text-align:center;margin-top:14px;cursor:pointer;display:block}
+.ob-back:hover{color:var(--navy)}
+
+/* ════════════════════════════════════════════════
+   MAIN APP SHELL
+════════════════════════════════════════════════ */
+#screen-app{min-height:100vh;display:flex;flex-direction:column}
+.app-shell{display:flex;min-height:100vh}
+
+/* Sidebar */
+.app-sidebar{
+  width:var(--sidebar);flex-shrink:0;
+  background:var(--navy);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;bottom:0;z-index:200;
+  transition:transform .25s ease
+}
+.sidebar-logo{display:flex;align-items:center;gap:9px;padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.sidebar-logo-name{font-family:var(--fd);font-size:17px;color:#fff;letter-spacing:-.4px}
+.sidebar-logo-tld{color:var(--teal)}
+.sidebar-niche-badge{display:flex;align-items:center;gap:7px;margin:14px 14px 10px;padding:9px 12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;cursor:pointer;transition:background .15s}
+.sidebar-niche-badge:hover{background:rgba(255,255,255,.1)}
+.sidebar-niche-icon{font-size:16px}
+.sidebar-niche-name{font-size:12px;font-weight:700;color:#fff}
+.sidebar-niche-change{font-size:10px;color:rgba(255,255,255,.35);margin-left:auto}
+.sidebar-nav{flex:1;padding:8px 10px;overflow-y:auto}
+.sidebar-nav-section{font-size:10px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.8px;padding:12px 8px 6px}
+.snav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:600;color:rgba(255,255,255,.55);transition:background .15s,color .15s;margin-bottom:2px;position:relative}
+.snav-btn:hover{background:rgba(255,255,255,.07);color:#fff}
+.snav-btn.active{background:rgba(255,255,255,.1);color:#fff}
+.snav-btn.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:22px;background:var(--accent);border-radius:0 3px 3px 0}
+.snav-icon{font-size:16px;width:20px;text-align:center}
+.snav-badge{margin-left:auto;font-size:10px;font-weight:700;background:rgba(255,255,255,.12);border-radius:var(--rp);padding:2px 7px;color:rgba(255,255,255,.6)}
+.snav-badge.new{background:var(--accent);color:var(--navy)}
+.sidebar-plan-bar{padding:12px 14px;border-top:1px solid rgba(255,255,255,.07)}
+.spb-label{font-size:10px;color:rgba(255,255,255,.35);margin-bottom:6px;font-weight:600;display:flex;justify-content:space-between}
+.spb-track{height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;margin-bottom:6px}
+.spb-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s ease}
+.spb-upgrade{width:100%;padding:8px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);font-size:12px;font-weight:700;border-radius:8px;transition:background .15s;margin-top:6px}
+.spb-upgrade:hover{background:rgba(255,255,255,.14);color:#fff}
+
+/* Mobile header */
+.app-mobile-header{
+  display:none;
+  background:var(--navy);padding:12px 16px;
+  align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;
+  border-bottom:1px solid rgba(255,255,255,.07)
+}
+.amh-logo{display:flex;align-items:center;gap:7px}
+.amh-logo-name{font-family:var(--fd);font-size:16px;color:#fff;letter-spacing:-.4px}
+.amh-logo-tld{color:var(--teal)}
+.amh-right{display:flex;align-items:center;gap:8px}
+.amh-niche{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:rgba(255,255,255,.6);background:rgba(255,255,255,.08);border-radius:var(--rp);padding:5px 10px;cursor:pointer}
+.amh-menu{font-size:20px;color:rgba(255,255,255,.6);padding:4px}
+
+/* Bottom nav (mobile) */
+.app-bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid var(--border);
+  padding:8px 0 14px;z-index:200
+}
+.abn-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.abn-icon{font-size:19px}
+.abn-label{font-size:10px;font-weight:600;color:#94a3b8;transition:color .15s}
+.abn-btn.active .abn-label{color:var(--accent)}
+.abn-btn.active .abn-icon-wrap{position:relative}
+.abn-indicator{display:none;position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:20px;height:2.5px;background:var(--accent);border-radius:3px}
+.abn-btn.active .abn-indicator{display:block}
+
+/* Content area */
+.app-content{margin-left:var(--sidebar);flex:1;min-width:0}
+.app-page{padding:24px 28px;max-width:1100px;animation:fadeIn .25s ease}
+.page-header{margin-bottom:22px}
+.page-title{font-family:var(--fd);font-size:22px;color:var(--navy);letter-spacing:-.5px;margin-bottom:4px}
+.page-sub{font-size:13px;color:var(--slate)}
+
+/* Search bar */
+.search-row{display:flex;gap:10px;margin-bottom:14px;align-items:stretch}
+.search-box{display:flex;align-items:center;flex:1;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:var(--sh);border:1.5px solid var(--border);transition:border-color .15s}
+.search-box:focus-within{border-color:var(--accent)}
+.search-icon{font-size:16px;margin-right:9px;flex-shrink:0}
+.search-input{flex:1;border:none;outline:none;font-size:14px;color:var(--text);background:transparent}
+.search-clear{color:#94a3b8;font-size:13px;padding:0 2px}
+.search-go-btn{background:var(--accent);color:#fff;font-weight:700;font-size:13px;border-radius:10px;padding:10px 18px;white-space:nowrap;transition:opacity .15s}
+.search-go-btn:hover{opacity:.88}
+
+/* Role Intelligence */
+.ri-box{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:12px;padding:13px 16px;margin-bottom:14px}
+.ri-header{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.ri-badge{font-size:10px;font-weight:700;color:var(--teal);background:rgba(11,191,184,.15);border-radius:var(--rp);padding:2px 9px}
+.ri-sub{font-size:11px;color:rgba(255,255,255,.38)}
+.ri-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ri-tag{font-size:12px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.17);border-radius:var(--rp);padding:4px 11px;cursor:pointer;transition:background .15s}
+.ri-tag:hover{background:rgba(255,255,255,.2)}
+
+/* Filter row */
+.filter-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.fchip{flex-shrink:0;font-size:12px;font-weight:600;color:var(--slate);background:#fff;border:1.5px solid var(--border);border-radius:var(--rp);padding:5px 13px;white-space:nowrap;cursor:pointer;transition:all .15s}
+.fchip:hover{border-color:var(--accent)}
+.fchip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* Category grid */
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:20px}
+.cat-card{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:11px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:all .15s}
+.cat-card:hover{border-color:var(--accent);box-shadow:var(--sh)}
+.cat-card.active{border-width:2px}
+.cat-icon-lg{font-size:20px}
+.cat-lbl{font-size:10px;font-weight:700;color:#334155;text-align:center;line-height:1.3}
+
+/* Section label */
+.sec-lbl{font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec-lbl-action{color:var(--accent);font-weight:600;letter-spacing:0;text-transform:none;cursor:pointer;font-size:11px}
+
+/* Job list — responsive grid */
+.job-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.job-card{background:#fff;border-radius:var(--rl);padding:16px;box-shadow:var(--sh);border:1px solid #f1f5f9;transition:box-shadow .15s,transform .15s}
+.job-card:hover{box-shadow:var(--shl);transform:translateY(-1px)}
+.jc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.jc-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.jc-posted{font-size:11px;color:#94a3b8}
+.jc-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px;line-height:1.35}
+.jc-meta{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+.jc-co{font-size:12px;font-weight:600;color:#334155}
+.jc-sep{color:#cbd5e1}
+.jc-type{font-size:10px;font-weight:700;color:var(--teal2);background:rgba(11,191,184,.1);border-radius:4px;padding:1px 6px}
+.jc-loc{font-size:12px;color:var(--slate);margin-bottom:8px}
+.jc-desc{font-size:12px;color:var(--slate);line-height:1.6;margin-bottom:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jc-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.jc-sal{font-size:11px;font-weight:700;color:var(--navy);background:var(--light);border-radius:6px;padding:3px 8px}
+.jc-tags{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.jc-tag{font-size:10px;color:var(--slate);background:#f8fafc;border:1px solid var(--border);border-radius:4px;padding:2px 6px}
+.jc-save{font-size:17px;padding:2px;color:#bbb;transition:color .15s}
+.jc-save.on{color:var(--warn)}
+.jc-apply{font-size:11px;font-weight:700;color:var(--teal2);background:rgba(11,191,184,.1);border-radius:6px;padding:3px 9px;transition:background .15s}
+.jc-apply:hover{background:rgba(11,191,184,.2)}
+
+/* Skeleton */
+.skel{background:#fff;border-radius:var(--rl);padding:16px;border:1px solid #f1f5f9}
+.skel-line{border-radius:6px;margin-bottom:9px;animation:shimmer 1.8s linear infinite;background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 50%,#e2e8f0 75%);background-size:200% 100%}
+
+/* Error */
+.err-bar{border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:#334155;display:flex;align-items:center;gap:8px}
+
+/* Empty */
+.empty-state{text-align:center;color:#94a3b8;font-size:14px;padding:48px 20px;line-height:1.8}
+.empty-icon{font-size:40px;margin-bottom:12px}
+
+/* ── Company Tracker ────────────────────────────── */
+.tracker-layout{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+.co-search-box{display:flex;gap:10px;margin-bottom:16px}
+.co-search-input{flex:1;border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;font-size:14px;outline:none;transition:border-color .15s}
+.co-search-input:focus{border-color:var(--accent)}
+.co-search-btn{background:var(--accent);color:#fff;font-weight:700;font-size:13px;border-radius:10px;padding:10px 18px;transition:opacity .15s}
+.co-search-btn:hover{opacity:.88}
+.co-results{display:flex;flex-direction:column;gap:8px;max-height:400px;overflow-y:auto}
+.co-result-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1.5px solid var(--border);border-radius:12px;transition:border-color .15s}
+.co-result-item:hover{border-color:var(--accent)}
+.co-result-logo{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px;flex-shrink:0}
+.co-result-info{flex:1;min-width:0}
+.co-result-name{font-size:13px;font-weight:700;color:var(--text)}
+.co-result-meta{font-size:11px;color:var(--slate);margin-top:1px}
+.co-add-btn{font-size:12px;font-weight:700;color:var(--teal2);background:rgba(11,191,184,.1);border-radius:8px;padding:5px 12px;white-space:nowrap;transition:background .15s}
+.co-add-btn:hover{background:rgba(11,191,184,.2)}
+.co-add-btn.added{color:#94a3b8;background:#f8fafc}
+.co-add-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* Tracked companies panel */
+.tracked-panel{background:#fff;border-radius:var(--rl);padding:18px;box-shadow:var(--sh);border:1px solid var(--border)}
+.tracked-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.tracked-title{font-family:var(--fd);font-size:15px;color:var(--navy)}
+.tracked-count-badge{font-size:11px;font-weight:700;background:var(--light);border-radius:var(--rp);padding:3px 9px;color:var(--slate)}
+.tracked-limit-bar{margin-bottom:14px}
+.tl-label{font-size:11px;color:var(--slate);margin-bottom:5px;display:flex;justify-content:space-between}
+.tl-label span{color:var(--accent);font-weight:700}
+.tl-track{height:5px;background:var(--light);border-radius:3px;overflow:hidden}
+.tl-fill{height:100%;border-radius:3px;transition:width .4s ease}
+.tracked-list{display:flex;flex-direction:column;gap:7px;max-height:360px;overflow-y:auto}
+.tracked-item{display:flex;align-items:center;gap:10px;padding:9px 11px;background:var(--light);border-radius:10px}
+.tracked-logo{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:11px;flex-shrink:0}
+.tracked-info{flex:1;min-width:0}
+.tracked-name{font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tracked-meta{font-size:10px;color:var(--slate)}
+.tracked-remove{font-size:13px;color:#94a3b8;padding:3px;transition:color .15s}
+.tracked-remove:hover{color:var(--err)}
+.tracked-empty{text-align:center;color:#94a3b8;font-size:13px;padding:28px 12px;line-height:1.7}
+.tracked-upgrade-banner{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:10px;padding:14px;text-align:center;margin-top:12px}
+.tub-text{font-size:12px;color:rgba(255,255,255,.6);margin-bottom:8px;line-height:1.5}
+.tub-btn{background:var(--teal);color:var(--navy);font-weight:700;font-size:12px;border-radius:8px;padding:8px 16px}
+
+/* Custom company add */
+.custom-co-form{background:var(--light);border:1.5px dashed var(--border);border-radius:12px;padding:16px;margin-top:14px}
+.custom-co-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.ccf-row{display:flex;gap:8px;margin-bottom:8px}
+.ccf-input{flex:1;border:1.5px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;outline:none;transition:border-color .15s}
+.ccf-input:focus{border-color:var(--accent)}
+.ccf-add{background:var(--navy);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:8px 14px;white-space:nowrap}
+
+/* Saved tab */
+.saved-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+
+/* Settings tab */
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.settings-card{background:#fff;border-radius:var(--rl);padding:22px;box-shadow:var(--sh);border:1px solid var(--border)}
+.sc-title{font-family:var(--fd);font-size:15px;color:var(--navy);margin-bottom:4px}
+.sc-sub{font-size:12px;color:var(--slate);margin-bottom:16px;line-height:1.6}
+.sc-niches{display:flex;flex-direction:column;gap:8px}
+.sc-niche-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;transition:border-color .15s}
+.sc-niche-row.active{border-color:var(--accent);background:var(--accent-bg)}
+.sc-niche-left{display:flex;align-items:center;gap:9px}
+.sc-niche-icon{font-size:18px}
+.sc-niche-name{font-size:13px;font-weight:600;color:var(--navy)}
+.sc-toggle{width:36px;height:20px;border-radius:var(--rp);border:none;position:relative;cursor:pointer;transition:background .2s}
+.sc-toggle.on{background:var(--accent)}
+.sc-toggle.off{background:#cbd5e1}
+.sc-toggle::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:3px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sc-toggle.on::after{left:19px}
+.sc-toggle.off::after{left:3px}
+.plan-current-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(11,191,184,.1);border:1px solid rgba(11,191,184,.25);border-radius:var(--rp);padding:4px 12px;font-size:12px;font-weight:700;color:var(--teal2);margin-bottom:16px}
+.upgrade-plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.up-plan{border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center;cursor:pointer;transition:all .15s}
+.up-plan.current{border-color:var(--teal);background:rgba(11,191,184,.06)}
+.up-plan-name{font-family:var(--fd);font-size:13px;color:var(--navy);margin-bottom:2px}
+.up-plan-price{font-size:11px;font-weight:700;color:var(--teal2);margin-bottom:4px}
+.up-plan-co-limit{font-size:10px;color:var(--slate);background:var(--light);border-radius:var(--rp);padding:2px 7px}
+
+/* Setup screen */
+.setup-screen{display:flex;align-items:center;justify-content:center;min-height:80vh;padding:20px}
+.setup-card{background:#fff;border-radius:20px;padding:28px;max-width:420px;width:100%;box-shadow:var(--sh)}
+.setup-icon{font-size:36px;text-align:center;margin-bottom:10px}
+.setup-title{font-family:var(--fd);font-size:19px;color:var(--navy);text-align:center;margin-bottom:6px}
+.setup-sub{font-size:13px;color:var(--slate);text-align:center;line-height:1.65;margin-bottom:16px}
+.sec-badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:18px}
+.sec-badge{font-size:10px;font-weight:700;color:var(--teal2);background:rgba(11,191,184,.1);border:1px solid rgba(11,191,184,.2);border-radius:var(--rp);padding:3px 10px}
+.s-label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:5px}
+.s-input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 13px;font-size:14px;color:var(--text);outline:none;margin-bottom:13px;transition:border-color .15s}
+.s-input:focus{border-color:var(--accent)}
+.s-input-wrap{position:relative}
+.s-eye{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:14px;cursor:pointer;color:var(--slate)}
+.setup-note{font-size:11px;color:#94a3b8;background:#f8fafc;border-radius:8px;padding:9px 12px;margin-bottom:16px;line-height:1.65}
+.setup-note strong{color:var(--text)}
+.setup-btn{width:100%;background:var(--navy);color:#fff;font-weight:700;font-size:15px;border-radius:12px;padding:13px;transition:opacity .15s;margin-bottom:12px}
+.setup-btn:disabled{opacity:.35}
+.setup-link{display:block;text-align:center;font-size:12px;color:var(--teal)}
+
+/* Responsive ─────────────────────────────────── */
+@media(max-width:900px){
+  .app-sidebar{transform:translateX(-100%)}
+  .app-sidebar.open{transform:translateX(0)}
+  .app-content{margin-left:0}
+  .app-mobile-header{display:flex}
+  .app-bottom-nav{display:flex}
+  .app-page{padding:16px 14px 90px}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .tracker-layout{grid-template-columns:1fr}
+  .tracked-panel{order:-1}
+}
+@media(max-width:600px){
+  .job-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .ob-niches{grid-template-columns:1fr}
+  .ob-plan-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .ln-hero-inner{grid-template-columns:1fr}
+  .ln-mockup{display:none}
+  .upgrade-plan-grid{grid-template-columns:1fr}
+  .search-row{flex-direction:column}
+  .search-go-btn{width:100%}
+}
+@media(max-width:400px){
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* Overlay for mobile sidebar */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:199}
+.sidebar-overlay.show{display:block}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ LANDING ══════════════════════════════ -->
+<div id="screen-landing" class="screen active">
+  <nav class="ln-nav">
+    <div class="ln-logo">
+      <span style="font-size:20px">⚕</span>
+      <span class="ln-logo-name">RoleScout<span class="ln-logo-tld">.AI</span></span>
+      <span class="ln-logo-badge">Multi-Niche</span>
+    </div>
+    <div class="ln-nav-links">
+      <a href="#ln-niches" class="ln-nav-link">Focus Areas</a>
+      <a href="#ln-why" class="ln-nav-link">Why Us</a>
+      <a href="#ln-pricing" class="ln-nav-link">Pricing</a>
+      <button class="ln-nav-cta" onclick="goTo('screen-onboard')">Get Started →</button>
+    </div>
+  </nav>
+
+  <section class="ln-hero">
+    <div class="ln-hero-g1"></div><div class="ln-hero-g2"></div>
+    <div class="ln-hero-inner">
+      <div>
+        <div class="ln-kicker fu"><span class="ln-kicker-dot"></span>Niche-First Job Intelligence</div>
+        <h1 class="fu d1">Find the roles <em>hidden</em> from LinkedIn &amp; Indeed.</h1>
+        <p class="ln-hero-sub fu d2">RoleScout.AI searches healthcare IT, technology, leadership, finance, and federal jobs across org career pages, health systems, agencies, and universities — all in one intelligent feed.</p>
+        <div class="ln-hero-btns fu d3">
+          <button class="btn-primary" onclick="goTo('screen-onboard')">Choose Your Focus →</button>
+          <a href="#ln-why" class="btn-ghost">How it works</a>
+        </div>
+        <div class="ln-niches fu d4">
+          <div class="ln-niche-pill">🏥 Healthcare IT</div>
+          <div class="ln-niche-pill">💻 Technology</div>
+          <div class="ln-niche-pill">🎯 Leadership</div>
+          <div class="ln-niche-pill">💰 Finance</div>
+          <div class="ln-niche-pill">🇺🇸 Federal</div>
+        </div>
+      </div>
+      <div class="ln-mockup fu d5">
+        <div class="ln-mockup-hd">
+          <span class="ln-mockup-title">Live Roles — North Carolina</span>
+          <span class="ln-mockup-badge">✨ Role Intelligence ON</span>
+        </div>
+        <div class="ln-mjob"><div class="ln-mjob-t">Epic Analyst II – Ambulatory</div><div class="ln-mjob-m"><span class="ln-mjob-co">UNC Health · Chapel Hill, NC</span><span class="ln-mjob-tag">EHR</span></div></div>
+        <div class="ln-mjob"><div class="ln-mjob-t">Sr. Software Engineer – Health Tech</div><div class="ln-mjob-m"><span class="ln-mjob-co">Availity · Remote</span><span class="ln-mjob-tag">Tech</span></div></div>
+        <div class="ln-mjob"><div class="ln-mjob-t">IT Finance Director</div><div class="ln-mjob-m"><span class="ln-mjob-co">NC DHHS · Raleigh, NC</span><span class="ln-mjob-tag">Gov</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ln-sec ln-sec-light" id="ln-niches">
+    <div class="ln-sec-hd">
+      <div class="ln-sec-kicker">Focus Areas</div>
+      <div class="ln-sec-title">One platform. Five niches.<br/>Your search, your way.</div>
+      <div class="ln-sec-sub">Pick your focus area on signup. Switch anytime. Each niche has its own Role Intelligence, employer lists, and category filters.</div>
+    </div>
+    <div class="niches-grid">
+      <div class="niche-card" onclick="startOnboardWithNiche('healthcare')" style="border-top:3px solid #0bbfb8"><div class="niche-card-icon">🏥</div><div class="niche-card-title">Healthcare IT</div><div class="niche-card-text">Epic, EHR, clinical informatics, health systems, state agencies. The niche where big boards fail hardest.</div><span class="niche-card-count" style="background:rgba(11,191,184,.1);color:#08a09a">500+ tracked roles</span></div>
+      <div class="niche-card" onclick="startOnboardWithNiche('technology')" style="border-top:3px solid #6366f1"><div class="niche-card-icon">💻</div><div class="niche-card-title">Technology</div><div class="niche-card-text">Software engineering, cloud, data science, DevOps, product management across all industry sectors.</div><span class="niche-card-count" style="background:rgba(99,102,241,.1);color:#6366f1">1,200+ tracked roles</span></div>
+      <div class="niche-card" onclick="startOnboardWithNiche('leadership')" style="border-top:3px solid #f59e0b"><div class="niche-card-icon">🎯</div><div class="niche-card-title">Leadership</div><div class="niche-card-text">C-suite, VP, Director and Manager roles across IT, operations, strategy, and government.</div><span class="niche-card-count" style="background:rgba(245,158,11,.1);color:#d97706">340+ tracked roles</span></div>
+      <div class="niche-card" onclick="startOnboardWithNiche('finance')" style="border-top:3px solid #10b981"><div class="niche-card-icon">💰</div><div class="niche-card-title">Finance</div><div class="niche-card-text">Finance technology, analyst, controller, CFO-track, and fintech roles in healthcare and public sector.</div><span class="niche-card-count" style="background:rgba(16,185,129,.1);color:#059669">280+ tracked roles</span></div>
+      <div class="niche-card" onclick="startOnboardWithNiche('federal')" style="border-top:3px solid #e94560"><div class="niche-card-icon">🇺🇸</div><div class="niche-card-title">Federal / Gov</div><div class="niche-card-text">Federal agencies, state governments, cleared positions, and defense contractor IT roles.</div><span class="niche-card-count" style="background:rgba(233,69,96,.1);color:#e94560">420+ tracked roles</span></div>
+    </div>
+  </section>
+
+  <section class="ln-sec ln-sec-gray" id="ln-why">
+    <div class="ln-sec-hd">
+      <div class="ln-sec-kicker">Why RoleScout.AI</div>
+      <div class="ln-sec-title">Smarter search.<br/>Better signal.</div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">✨</div><div class="why-title">Role Intelligence</div><div class="why-text">Search "Epic" — we return Application Analyst, Clinical Systems Analyst, EHR Build Analyst. We understand how titles vary by org and niche.</div></div>
+      <div class="why-card"><div class="why-icon">🏢</div><div class="why-title">Company Tracker</div><div class="why-text">Follow specific employers. We watch their career pages daily and alert you the moment a role goes live — days before LinkedIn.</div></div>
+      <div class="why-card"><div class="why-icon">🎯</div><div class="why-title">Niche-First Filtering</div><div class="why-text">Filter by employer type within your niche. Health System, Federal Agency, Vendor, University, Non-profit. We know the difference.</div></div>
+      <div class="why-card"><div class="why-icon">📱</div><div class="why-title">Works Everywhere</div><div class="why-text">Full-featured on desktop, tablet, and mobile. One product, three layouts — your search never stops when you switch devices.</div></div>
+    </div>
+  </section>
+
+  <section class="ln-sec ln-sec-light" id="ln-pricing">
+    <div class="ln-sec-hd">
+      <div class="ln-sec-kicker">Pricing</div>
+      <div class="ln-sec-title">Company tracking limits<br/>that scale with your search.</div>
+      <div class="ln-sec-sub">The more employers you track, the better your feed gets. Upgrade to never miss a role from the orgs you care about most.</div>
+    </div>
+    <div class="pricing-grid">
+      <div class="pc">
+        <div class="pc-tier">Free</div>
+        <div class="pc-price">$0 <span>/ forever</span></div>
+        <div class="pc-limit-badge">🏢 Track up to 5 companies</div>
+        <div class="pc-desc">For explorers getting started with niche job search.</div>
+        <ul class="pc-features">
+          <li>Live job feed — all niches</li>
+          <li>Role Intelligence search</li>
+          <li>Track up to <strong>5 companies</strong></li>
+          <li>Save up to 10 jobs</li>
+          <li>1 focus area</li>
+          <li class="dim">Job alerts</li>
+          <li class="dim">Multiple niches</li>
+        </ul>
+        <button class="pc-btn out" onclick="goTo('screen-onboard')">Start Free</button>
+      </div>
+      <div class="pc featured">
+        <div class="pc-tier">Pro</div>
+        <div class="pc-price">$9 <span>/ month</span></div>
+        <div class="pc-limit-badge">🏢 Track up to 25 companies</div>
+        <div class="pc-desc">For serious candidates who can't afford to miss a role.</div>
+        <ul class="pc-features">
+          <li>Everything in Free</li>
+          <li>Track up to <strong>25 companies</strong></li>
+          <li>Unlimited saved jobs</li>
+          <li>Instant job alerts by email</li>
+          <li>Up to <strong>3 focus areas</strong></li>
+          <li>Salary intelligence</li>
+          <li>Resume tips by role type</li>
+        </ul>
+        <button class="pc-btn main" onclick="goTo('screen-onboard')">Get Pro →</button>
+      </div>
+      <div class="pc">
+        <div class="pc-tier">Enterprise</div>
+        <div class="pc-price">$29 <span>/ month</span></div>
+        <div class="pc-limit-badge">🏢 Unlimited companies</div>
+        <div class="pc-desc">For power users and teams tracking every opportunity.</div>
+        <ul class="pc-features">
+          <li>Everything in Pro</li>
+          <li><strong>Unlimited</strong> company tracking</li>
+          <li><strong>All 5 focus areas</strong></li>
+          <li>Weekly market reports</li>
+          <li>Early access to new orgs</li>
+          <li>Priority support</li>
+          <li>API access (coming soon)</li>
+        </ul>
+        <button class="pc-btn out" onclick="goTo('screen-onboard')">Get Enterprise →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ln-sec ln-sec-dark" style="text-align:center">
+    <div class="ln-sec-hd">
+      <div class="ln-sec-kicker ln-sec-kicker-light">Early Access</div>
+      <div class="ln-sec-title ln-sec-title-light">Join the waitlist.<br/>Shape the product.</div>
+      <div class="ln-sec-sub ln-sec-sub-light">Early members get 3 months Pro free and a direct line to the roadmap.</div>
+    </div>
+    <div class="wl-form">
+      <input class="wl-input" id="wl-email" type="email" placeholder="your@email.com"/>
+      <button class="wl-btn" onclick="joinWL()">Join Waitlist →</button>
+    </div>
+    <div class="wl-success" id="wl-success">✓ You're on the list at <span id="wl-out"></span></div>
+    <div class="wl-note">No spam. Just your early access invite.</div>
+  </section>
+
+  <footer class="ln-footer">
+    <div class="ln-footer-grid">
+      <div>
+        <div class="ln-footer-brand-name">RoleScout.AI</div>
+        <div class="ln-footer-brand-url">rolescout.ai</div>
+        <div class="ln-footer-brand-desc">Smart job search for healthcare IT, technology, leadership, finance, and federal professionals.</div>
+      </div>
+      <div>
+        <div class="ln-footer-col-t">Product</div>
+        <ul class="ln-footer-links">
+          <li><a href="#ln-niches">Focus Areas</a></li>
+          <li><a href="#ln-why">Why Us</a></li>
+          <li><a href="#ln-pricing">Pricing</a></li>
+          <li><a href="#" onclick="goTo('screen-onboard');return false">Get Started</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ln-footer-col-t">Company</div>
+        <ul class="ln-footer-links">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ln-footer-btm">
+      <div class="ln-footer-copy">© 2025 RoleScout.AI · All rights reserved.</div>
+      <div class="ln-footer-domain">rolescout.ai</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════ ONBOARDING ══════════════════════════════ -->
+<div id="screen-onboard" class="screen">
+  <div style="min-height:100vh;background:linear-gradient(158deg,var(--navy3),var(--navy2));display:flex;align-items:center;justify-content:center;padding:40px 16px">
+    <div class="ob-card" id="ob-card"><!-- rendered by JS --></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ MAIN APP ══════════════════════════════ -->
+<div id="screen-app" class="screen niche-healthcare">
+  <!-- Sidebar overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <!-- Sidebar -->
+  <aside class="app-sidebar" id="app-sidebar">
+    <div class="sidebar-logo">
+      <span style="font-size:19px">⚕</span>
+      <span class="sidebar-logo-name">RoleScout<span class="sidebar-logo-tld">.AI</span></span>
+    </div>
+    <div class="sidebar-niche-badge" onclick="openNicheSwitch()" id="sidebar-niche-badge">
+      <span class="sidebar-niche-icon" id="sb-niche-icon">🏥</span>
+      <span class="sidebar-niche-name" id="sb-niche-name">Healthcare IT</span>
+      <span class="sidebar-niche-change">Switch ↓</span>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="sidebar-nav-section">Main</div>
+      <button class="snav-btn active" id="snav-discover" onclick="appNav('discover')"><span class="snav-icon">🔍</span>Discover<span class="snav-badge" id="snav-discover-count">—</span></button>
+      <button class="snav-btn" id="snav-saved" onclick="appNav('saved')"><span class="snav-icon">🔖</span>Saved Jobs<span class="snav-badge" id="snav-saved-count">0</span></button>
+      <div class="sidebar-nav-section">Tracking</div>
+      <button class="snav-btn" id="snav-tracker" onclick="appNav('tracker')"><span class="snav-icon">🏢</span>Company Tracker<span class="snav-badge new" id="snav-tracker-count">0</span></button>
+      <div class="sidebar-nav-section">Account</div>
+      <button class="snav-btn" id="snav-settings" onclick="appNav('settings')"><span class="snav-icon">⚙️</span>Settings</button>
+      <button class="snav-btn" onclick="goTo('screen-landing')"><span class="snav-icon">🌐</span>rolescout.ai</button>
+    </nav>
+    <div class="sidebar-plan-bar" id="sidebar-plan-bar">
+      <!-- rendered by JS -->
+    </div>
+  </aside>
+
+  <!-- Mobile header -->
+  <header class="app-mobile-header">
+    <div class="amh-logo">⚕ <span class="amh-logo-name">RoleScout<span class="amh-logo-tld">.AI</span></span></div>
+    <div class="amh-right">
+      <div class="amh-niche" onclick="openNicheSwitch()" id="amh-niche-badge"><span id="amh-niche-icon">🏥</span> <span id="amh-niche-name">Healthcare IT</span></div>
+      <button class="amh-menu" onclick="openSidebar()">☰</button>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="app-content">
+    <div class="app-page" id="app-page"><!-- rendered by JS --></div>
+  </div>
+
+  <!-- Bottom nav -->
+  <nav class="app-bottom-nav" style="display:flex" id="app-bottom-nav">
+    <button class="abn-btn active" id="abn-discover" onclick="appNav('discover')">
+      <div class="abn-icon-wrap" style="position:relative"><span class="abn-icon">🔍</span><div class="abn-indicator"></div></div>
+      <span class="abn-label">Discover</span>
+    </button>
+    <button class="abn-btn" id="abn-saved" onclick="appNav('saved')">
+      <div class="abn-icon-wrap" style="position:relative"><span class="abn-icon">🔖</span><div class="abn-indicator" style="display:none"></div></div>
+      <span class="abn-label">Saved</span>
+    </button>
+    <button class="abn-btn" id="abn-tracker" onclick="appNav('tracker')">
+      <div class="abn-icon-wrap" style="position:relative"><span class="abn-icon">🏢</span><div class="abn-indicator" style="display:none"></div></div>
+      <span class="abn-label">Tracker</span>
+    </button>
+    <button class="abn-btn" id="abn-settings" onclick="appNav('settings')">
+      <div class="abn-icon-wrap" style="position:relative"><span class="abn-icon">⚙️</span><div class="abn-indicator" style="display:none"></div></div>
+      <span class="abn-label">Settings</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   DATA & CONFIG
+══════════════════════════════════════════════════════ */
+const NICHES = {
+  healthcare: {
+    name:'Healthcare IT', icon:'🏥', accent:'#0bbfb8', cls:'niche-healthcare',
+    cats:[
+      {id:'ehr',      label:'EHR / Epic',          icon:'🏥', color:'#0bbfb8', q:'Epic EHR analyst healthcare'},
+      {id:'analytics',label:'Data & Analytics',    icon:'📊', color:'#3b82f6', q:'healthcare data analyst SQL'},
+      {id:'infra',    label:'IT Infrastructure',   icon:'🖧', color:'#8b5cf6', q:'healthcare IT infrastructure network'},
+      {id:'clinical', label:'Clinical Informatics',icon:'🩺', color:'#ec4899', q:'clinical informatics specialist'},
+      {id:'security', label:'Cybersecurity',       icon:'🔒', color:'#ef4444', q:'healthcare cybersecurity HIPAA'},
+      {id:'lead',     label:'IT Leadership',       icon:'🎯', color:'#f59e0b', q:'health IT director manager CIO'},
+    ],
+    roleIntel:{
+      epic:       ['Epic Analyst','Application Analyst','Clinical Systems Analyst','EHR Analyst','Epic Build Analyst'],
+      ehr:        ['EHR Analyst','Health Records Specialist','Clinical Informatics Analyst','Health IT Analyst'],
+      informatics:['Informatics Specialist','Clinical Informatics Analyst','Health Informatics Coordinator'],
+      cerner:     ['Cerner Analyst','PowerChart Specialist','Revenue Cycle Analyst'],
+      hipaa:      ['Compliance Analyst','Privacy Officer','Security Analyst','Risk Analyst'],
+    },
+    empTypes:['All','Health System','Government','Vendor','University','Non-profit'],
+    defaultQuery:'healthcare IT analyst north carolina',
+  },
+  technology: {
+    name:'Technology', icon:'💻', accent:'#6366f1', cls:'niche-technology',
+    cats:[
+      {id:'swe',      label:'Software Eng.',       icon:'💻', color:'#6366f1', q:'software engineer developer'},
+      {id:'data',     label:'Data Science',        icon:'📈', color:'#3b82f6', q:'data scientist machine learning'},
+      {id:'cloud',    label:'Cloud / DevOps',      icon:'☁️', color:'#0891b2', q:'cloud engineer DevOps AWS Azure'},
+      {id:'product',  label:'Product',             icon:'🧩', color:'#8b5cf6', q:'product manager technology'},
+      {id:'security', label:'Cybersecurity',       icon:'🔒', color:'#ef4444', q:'cybersecurity engineer analyst'},
+      {id:'ai',       label:'AI / ML',             icon:'🤖', color:'#f59e0b', q:'machine learning AI engineer'},
+    ],
+    roleIntel:{
+      python:   ['Python Developer','Backend Engineer','Data Engineer','ML Engineer','Django Developer'],
+      react:    ['React Developer','Frontend Engineer','Full Stack Developer','UI Engineer'],
+      cloud:    ['Cloud Engineer','AWS Architect','Azure Engineer','DevOps Engineer','SRE'],
+      data:     ['Data Scientist','Data Analyst','ML Engineer','Analytics Engineer','Data Engineer'],
+    },
+    empTypes:['All','Tech Company','Healthcare IT','Government','Startup','Consulting'],
+    defaultQuery:'software engineer technology north carolina',
+  },
+  leadership: {
+    name:'Leadership', icon:'🎯', accent:'#f59e0b', cls:'niche-leadership',
+    cats:[
+      {id:'cio',   label:'CIO / CTO',          icon:'🏛️', color:'#f59e0b', q:'CIO CTO chief information officer'},
+      {id:'dir',   label:'Director',            icon:'🎯', color:'#ef4444', q:'IT director director technology'},
+      {id:'vp',    label:'VP Level',            icon:'📋', color:'#8b5cf6', q:'vice president VP technology'},
+      {id:'mgr',   label:'Manager',             icon:'👥', color:'#3b82f6', q:'IT manager technology manager'},
+      {id:'ops',   label:'Operations',          icon:'⚙️', color:'#0891b2', q:'operations director manager'},
+      {id:'strat', label:'Strategy',            icon:'🗺️', color:'#0bbfb8', q:'strategy director chief of staff'},
+    ],
+    roleIntel:{
+      director: ['IT Director','Program Director','Director of Operations','Director of Technology'],
+      manager:  ['IT Manager','Project Manager','Program Manager','Operations Manager'],
+      chief:    ['CIO','CTO','CISO','CDO','Chief Information Officer','Chief Technology Officer'],
+      vp:       ['VP of Technology','VP of IT','Vice President IT','VP Engineering'],
+    },
+    empTypes:['All','Health System','Government','Corporation','Non-profit','Consulting'],
+    defaultQuery:'IT director manager leadership north carolina',
+  },
+  finance: {
+    name:'Finance', icon:'💰', accent:'#10b981', cls:'niche-finance',
+    cats:[
+      {id:'fintech',  label:'FinTech',            icon:'💳', color:'#10b981', q:'fintech financial technology'},
+      {id:'analyst',  label:'Finance Analyst',    icon:'📊', color:'#3b82f6', q:'financial analyst finance'},
+      {id:'budget',   label:'Budget / Planning',  icon:'📋', color:'#f59e0b', q:'budget analyst financial planning FP&A'},
+      {id:'revenue',  label:'Revenue Cycle',      icon:'🔄', color:'#8b5cf6', q:'revenue cycle billing healthcare finance'},
+      {id:'audit',    label:'Audit / Compliance', icon:'🔍', color:'#ef4444', q:'financial auditor compliance'},
+      {id:'cfo',      label:'CFO Track',          icon:'🏦', color:'#0891b2', q:'CFO controller finance director'},
+    ],
+    roleIntel:{
+      analyst:  ['Financial Analyst','Senior Financial Analyst','FP&A Analyst','Business Analyst'],
+      revenue:  ['Revenue Cycle Analyst','Billing Analyst','Coding Specialist','Claims Analyst'],
+      budget:   ['Budget Analyst','FP&A Manager','Financial Planning Analyst'],
+      cfo:      ['CFO','Controller','VP Finance','Director of Finance','Chief Financial Officer'],
+    },
+    empTypes:['All','Health System','Government','FinTech','Banking','Consulting'],
+    defaultQuery:'financial analyst finance healthcare north carolina',
+  },
+  federal: {
+    name:'Federal / Gov', icon:'🇺🇸', accent:'#e94560', cls:'niche-federal',
+    cats:[
+      {id:'fed',     label:'Federal Agency',      icon:'🏛️', color:'#e94560', q:'federal government IT agency'},
+      {id:'state',   label:'State Gov',           icon:'📋', color:'#3b82f6', q:'state government IT technology'},
+      {id:'cleared', label:'Cleared / Defense',   icon:'🔐', color:'#8b5cf6', q:'security clearance defense contractor IT'},
+      {id:'contract',label:'Gov Contracting',     icon:'📄', color:'#f59e0b', q:'government contractor IT consulting'},
+      {id:'policy',  label:'IT Policy',           icon:'🗺️', color:'#0bbfb8', q:'IT policy government technology policy'},
+      {id:'cyber',   label:'Gov Cyber',           icon:'🔒', color:'#ef4444', q:'government cybersecurity federal security'},
+    ],
+    roleIntel:{
+      federal:  ['Federal IT Specialist','GS-13 IT Analyst','Program Analyst','Federal Systems Engineer'],
+      cleared:  ['Cleared IT Analyst','TS/SCI Engineer','Cleared Systems Analyst','Intelligence Analyst'],
+      contractor:['Government IT Consultant','Federal Contractor','Defense IT Specialist'],
+      state:    ['State IT Analyst','Government Systems Analyst','Public Sector IT Specialist'],
+    },
+    empTypes:['All','Federal Agency','State Agency','Defense Contractor','Consulting','Non-profit'],
+    defaultQuery:'government federal IT technology north carolina',
+  },
+};
+
+const PLAN_LIMITS = {free:5, pro:25, enterprise:Infinity};
+const PLAN_PRICES = {free:'$0',pro:'$9/mo',enterprise:'$29/mo'};
+
+const CO_CATALOG = [
+  {id:1, name:'UNC Health',      type:'Health System', loc:'Chapel Hill, NC',     logo:'UH', color:'#0bbfb8', niche:'healthcare'},
+  {id:2, name:'Duke Health',     type:'Health System', loc:'Durham, NC',          logo:'DH', color:'#003366', niche:'healthcare'},
+  {id:3, name:'NC DHHS',         type:'Government',    loc:'Raleigh, NC',         logo:'NC', color:'#c0392b', niche:'healthcare,federal'},
+  {id:4, name:'Epic Systems',    type:'Vendor',        loc:'Remote / Verona, WI', logo:'EP', color:'#e74c3c', niche:'healthcare,technology'},
+  {id:5, name:'Novant Health',   type:'Health System', loc:'Winston-Salem, NC',   logo:'NH', color:'#2ecc71', niche:'healthcare'},
+  {id:6, name:'NC State Univ.',  type:'University',    loc:'Raleigh, NC',         logo:'NS', color:'#cc0000', niche:'all'},
+  {id:7, name:'WakeMed',         type:'Health System', loc:'Raleigh, NC',         logo:'WM', color:'#7c3aed', niche:'healthcare'},
+  {id:8, name:'Atrium Health',   type:'Health System', loc:'Charlotte, NC',       logo:'AH', color:'#d97706', niche:'healthcare'},
+  {id:9, name:'Red Hat',         type:'Tech Company',  loc:'Raleigh, NC',         logo:'RH', color:'#ee0000', niche:'technology'},
+  {id:10,name:'SAS Institute',   type:'Tech Company',  loc:'Cary, NC',            logo:'SA', color:'#0078d4', niche:'technology'},
+  {id:11,name:'Cisco',           type:'Tech Company',  loc:'Remote / RTP, NC',    logo:'CI', color:'#1ba0d7', niche:'technology'},
+  {id:12,name:'NC Office of IT', type:'State Agency',  loc:'Raleigh, NC',         logo:'OI', color:'#3b82f6', niche:'federal,technology'},
+  {id:13,name:'US Dept of VA',   type:'Federal Agency',loc:'Remote / National',   logo:'VA', color:'#003f87', niche:'federal,healthcare'},
+  {id:14,name:'SAIC',            type:'Defense Contractor',loc:'Remote / National',logo:'SC', color:'#1c4e80', niche:'federal'},
+  {id:15,name:'Booz Allen',      type:'Defense Contractor',loc:'McLean, VA / Remote',logo:'BA',color:'#0070c0',niche:'federal'},
+  {id:16,name:'Deloitte',        type:'Consulting',    loc:'Charlotte, NC',       logo:'DE', color:'#86bc25', niche:'all'},
+  {id:17,name:'Bank of America', type:'Banking',       loc:'Charlotte, NC',       logo:'BA', color:'#e31837', niche:'finance,technology'},
+  {id:18,name:'Truist Financial', type:'Banking',      loc:'Charlotte, NC',       logo:'TF', color:'#512888', niche:'finance'},
+  {id:19,name:'Lowe\'s Companies',type:'Corporation',  loc:'Mooresville, NC',     logo:'LW', color:'#004990', niche:'technology,leadership'},
+  {id:20,name:'Duke Energy',     type:'Corporation',   loc:'Charlotte, NC',       logo:'DU', color:'#e4600a', niche:'technology,leadership'},
+];
+
+/* ══════════════════════════════════════════════════════
+   APP STATE
+══════════════════════════════════════════════════════ */
+const ST = {
+  screen: 'landing',
+  // Onboarding
+  obStep: 1,
+  obNiches: [],
+  obPlan: 'free',
+  // Credentials
+  creds: {appId:'', appKey:''},
+  credsReady: false,
+  // App state
+  activeNiche: 'healthcare',
+  enabledNiches: ['healthcare'],
+  plan: 'free',
+  // Jobs
+  jobs: [], loading: false, error: null,
+  searchQuery: '', selectedCat: null, selectedEmp: 'All',
+  // Saved
+  savedJobs: new Set(),
+  // Company tracker
+  trackedCos: new Set([1,2]),
+  coSearchQuery: '',
+  // Navigation
+  activePage: 'discover',
+  // Rate limiting
+  rateCalls: [],
+};
+
+/* ══════════════════════════════════════════════════════
+   SECURITY
+══════════════════════════════════════════════════════ */
+const sanitize = s => String(s).replace(/[^a-zA-Z0-9 \-_,.']/g,'').trim().slice(0,120);
+const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function checkRate(){
+  const now=Date.now();
+  ST.rateCalls=ST.rateCalls.filter(t=>now-t<10000);
+  if(ST.rateCalls.length>=5)return false;
+  ST.rateCalls.push(now);return true;
+}
+
+/* ══════════════════════════════════════════════════════
+   SCREEN NAVIGATION
+══════════════════════════════════════════════════════ */
+function goTo(screenId){
+  document.querySelectorAll('.screen').forEach(s=>{s.classList.remove('active');s.style.display='none';});
+  const el=document.getElementById(screenId);
+  el.classList.add('active');
+  el.style.display='block';
+  window.scrollTo(0,0);
+  ST.screen=screenId;
+  if(screenId==='screen-onboard') renderOnboard();
+  if(screenId==='screen-app'){applyNicheTheme();renderApp();}
+}
+function startOnboardWithNiche(niche){
+  ST.obNiches=[niche];
+  goTo('screen-onboard');
+}
+
+/* ══════════════════════════════════════════════════════
+   ONBOARDING
+══════════════════════════════════════════════════════ */
+function renderOnboard(){
+  const card=document.getElementById('ob-card');
+  if(ST.obStep===1) card.innerHTML=obStep1();
+  else if(ST.obStep===2) card.innerHTML=obStep2();
+  else if(ST.obStep===3) card.innerHTML=obStep3();
+}
+function obStep1(){
+  const niches=[
+    {id:'healthcare',icon:'🏥',name:'Healthcare IT',desc:'Epic, EHR, clinical informatics, health systems'},
+    {id:'technology',icon:'💻',name:'Technology',desc:'Software, cloud, data science, DevOps, product'},
+    {id:'leadership',icon:'🎯',name:'Leadership',desc:'Director, VP, C-suite, program management'},
+    {id:'finance',   icon:'💰',name:'Finance',desc:'FinTech, FP&A, revenue cycle, audit, CFO track'},
+    {id:'federal',   icon:'🇺🇸',name:'Federal / Gov',desc:'Federal agencies, state, cleared, contracting'},
+  ];
+  return`<div class="ob-step">Step 1 of 3</div>
+  <div class="ob-title">What's your focus area?</div>
+  <div class="ob-sub">Choose one or more. You can add more after signup. Each niche has its own Role Intelligence and employer lists.</div>
+  <div class="ob-progress">${[1,2,3].map(i=>`<div class="ob-prog-dot${i===1?' active':''}"></div>`).join('')}</div>
+  <div class="ob-niches">${niches.map(n=>`
+    <button class="ob-niche${ST.obNiches.includes(n.id)?' selected':''} niche-${n.id}" onclick="toggleObNiche('${n.id}')">
+      <span class="ob-niche-icon">${n.icon}</span>
+      <div><div class="ob-niche-name">${n.name}</div><div class="ob-niche-desc">${n.desc}</div></div>
+    </button>`).join('')}
+  </div>
+  <button class="ob-continue" ${ST.obNiches.length===0?'disabled':''} onclick="obNext()">Continue →</button>`;
+}
+function obStep2(){
+  const plans=[
+    {id:'free',      name:'Free',       price:'$0',    limit:'5 companies',    desc:'Great to start'},
+    {id:'pro',       name:'Pro',        price:'$9/mo', limit:'25 companies',   desc:'Most popular'},
+    {id:'enterprise',name:'Enterprise', price:'$29/mo',limit:'Unlimited',      desc:'Power users'},
+  ];
+  return`<div class="ob-step">Step 2 of 3</div>
+  <div class="ob-title">Choose your plan</div>
+  <div class="ob-sub">Company tracking is the heart of RoleScout.AI. Pick a plan based on how many employers you want to follow.</div>
+  <div class="ob-progress">${[1,2,3].map(i=>`<div class="ob-prog-dot${i<=2?' active':''}"></div>`).join('')}</div>
+  <div class="ob-plan-grid">${plans.map(p=>`
+    <button class="ob-plan${ST.obPlan===p.id?' selected':''}" onclick="selectPlan('${p.id}')">
+      <div class="ob-plan-name">${p.name}</div>
+      <div class="ob-plan-price">${p.price}</div>
+      <div class="ob-plan-limit">🏢 ${p.limit}</div>
+    </button>`).join('')}
+  </div>
+  <button class="ob-continue" onclick="obNext()">Continue →</button>
+  <span class="ob-back" onclick="obBack()">← Back</span>`;
+}
+function obStep3(){
+  return`<div class="ob-step">Step 3 of 3</div>
+  <div class="ob-title">Connect Adzuna API</div>
+  <div class="ob-sub">Your API credentials power the live job feed. They stay in your browser session only — never stored server-side.</div>
+  <div class="ob-progress">${[1,2,3].map(i=>`<div class="ob-prog-dot active"></div>`).join('')}</div>
+  <div class="sec-badges">
+    <span class="sec-badge">✓ Session-only</span>
+    <span class="sec-badge">✓ Never hardcoded</span>
+    <span class="sec-badge">✓ Input sanitized</span>
+    <span class="sec-badge">✓ Rate limited</span>
+  </div>
+  <label class="s-label">Adzuna App ID</label>
+  <input class="s-input" id="ob-inp-id" placeholder="e.g. a1b2c3d4" autocomplete="off" spellcheck="false" oninput="chkObCreds()"/>
+  <label class="s-label">Adzuna App Key</label>
+  <div class="s-input-wrap">
+    <input class="s-input" id="ob-inp-key" type="password" placeholder="Paste your API key" autocomplete="off" spellcheck="false" style="padding-right:40px" oninput="chkObCreds()"/>
+    <span class="s-eye" onclick="toggleObEye()" id="ob-eye">👁</span>
+  </div>
+  <div class="setup-note">🔒 Keys live in memory only. <strong>For production: proxy API calls through Xano so keys never reach the client.</strong></div>
+  <button class="ob-continue" id="ob-finish-btn" disabled onclick="finishOnboard()">Launch RoleScout.AI →</button>
+  <a href="https://developer.adzuna.com" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;font-size:12px;color:var(--teal2);margin-top:10px">Get free Adzuna credentials ↗</a>
+  <span class="ob-back" onclick="obBack()">← Back</span>`;
+}
+function toggleObNiche(id){
+  const i=ST.obNiches.indexOf(id);
+  if(i>-1)ST.obNiches.splice(i,1);else ST.obNiches.push(id);
+  renderOnboard();
+}
+function selectPlan(p){ST.obPlan=p;renderOnboard();}
+function obNext(){ST.obStep++;renderOnboard();}
+function obBack(){ST.obStep--;renderOnboard();}
+function chkObCreds(){
+  const ok=document.getElementById('ob-inp-id').value.length>3&&document.getElementById('ob-inp-key').value.length>3;
+  document.getElementById('ob-finish-btn').disabled=!ok;
+}
+function toggleObEye(){
+  const i=document.getElementById('ob-inp-key'),e=document.getElementById('ob-eye');
+  i.type=i.type==='password'?'text':'password';e.textContent=i.type==='password'?'👁':'🙈';
+}
+async function finishOnboard(){
+  ST.creds.appId=document.getElementById('ob-inp-id').value.replace(/[^a-zA-Z0-9]/g,'').slice(0,32);
+  ST.creds.appKey=document.getElementById('ob-inp-key').value.replace(/[^a-zA-Z0-9]/g,'').slice(0,64);
+  ST.credsReady=true;
+  ST.activeNiche=ST.obNiches[0]||'healthcare';
+  ST.enabledNiches=[...ST.obNiches];
+  ST.plan=ST.obPlan;
+  goTo('screen-app');
+  await loadJobs(NICHES[ST.activeNiche].defaultQuery);
+}
+
+/* ══════════════════════════════════════════════════════
+   NICHE THEME
+══════════════════════════════════════════════════════ */
+function applyNicheTheme(){
+  const appEl=document.getElementById('screen-app');
+  Object.values(NICHES).forEach(n=>appEl.classList.remove(n.cls));
+  const n=NICHES[ST.activeNiche];
+  appEl.classList.add(n.cls);
+  document.getElementById('sb-niche-icon').textContent=n.icon;
+  document.getElementById('sb-niche-name').textContent=n.name;
+  document.getElementById('amh-niche-icon').textContent=n.icon;
+  document.getElementById('amh-niche-name').textContent=n.name;
+  renderSidebarPlanBar();
+}
+function openNicheSwitch(){
+  const enabled=ST.enabledNiches;
+  const opts=Object.entries(NICHES).map(([id,n])=>`
+    <button style="display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;border:1.5px solid ${ST.activeNiche===id?'var(--teal)':ST.enabledNiches.includes(id)?'var(--border)':'var(--border)'};background:${ST.activeNiche===id?'rgba(11,191,184,.08)':'#fff'};margin-bottom:7px;width:100%;cursor:pointer;${!enabled.includes(id)?'opacity:.45':''}" onclick="switchNiche('${id}')" ${!enabled.includes(id)?'disabled':''}>
+      <span style="font-size:20px">${n.icon}</span>
+      <div style="text-align:left;flex:1">
+        <div style="font-weight:700;font-size:13px;color:var(--navy)">${n.name}</div>
+        ${!enabled.includes(id)?'<div style="font-size:10px;color:#94a3b8">Not enabled — add in Settings</div>':''}
+      </div>
+      ${ST.activeNiche===id?'<span style="font-size:11px;font-weight:700;color:var(--teal)">Active</span>':''}
+    </button>`).join('');
+  showModal(`<div style="font-family:var(--fd);font-size:17px;color:var(--navy);margin-bottom:6px">Switch Focus Area</div>
+    <div style="font-size:13px;color:var(--slate);margin-bottom:18px">Your enabled niches are shown. Add more in Settings.</div>
+    ${opts}
+    <button onclick="closeModal()" style="width:100%;padding:11px;border-radius:10px;background:var(--light);font-weight:600;font-size:13px;margin-top:4px">Cancel</button>`);
+}
+function switchNiche(id){
+  ST.activeNiche=id;applyNicheTheme();closeModal();
+  ST.selectedCat=null;ST.searchQuery='';
+  loadJobs(NICHES[id].defaultQuery);
+}
+
+/* ══════════════════════════════════════════════════════
+   API
+══════════════════════════════════════════════════════ */
+async function fetchJobs(query){
+  if(!checkRate()){throw new Error('RATE_LIMITED');}
+  const q=sanitize(query||'healthcare IT analyst');
+  const url=`https://api.adzuna.com/v1/api/jobs/us/search/1`
+    +`?app_id=${encodeURIComponent(ST.creds.appId)}`
+    +`&app_key=${encodeURIComponent(ST.creds.appKey)}`
+    +`&results_per_page=20`
+    +`&what=${encodeURIComponent(q)}`
+    +`&where=${encodeURIComponent('north carolina')}`
+    +`&content-type=application/json`;
+  const res=await fetch(url);
+  if(res.status===401)throw new Error('AUTH_FAILED');
+  if(res.status===429)throw new Error('RATE_LIMITED');
+  if(!res.ok)throw new Error('API_ERROR_'+res.status);
+  const data=await res.json();
+  return(data.results||[]).map((j,i)=>({
+    id:j.id||'az'+i,
+    title:j.title||'Untitled Role',
+    company:j.company?.display_name||'Unknown',
+    location:j.location?.display_name||'N/A',
+    salary:j.salary_min&&j.salary_max
+      ?`$${Math.round(j.salary_min/1000)}k–$${Math.round(j.salary_max/1000)}k`
+      :j.salary_min?`From $${Math.round(j.salary_min/1000)}k`:'Not listed',
+    posted:fmtDate(j.created),
+    description:(j.description||'').slice(0,160)+'…',
+    url:j.redirect_url||'#',
+    category:detectCat(j.title+' '+(j.description||''),ST.activeNiche),
+    type:detectType(j.company?.display_name||'',ST.activeNiche),
+    tags:extractTags(j.title,j.description),
+    niche:ST.activeNiche,
+  }));
+}
+function fmtDate(d){
+  if(!d)return'Recently';
+  const n=Math.floor((Date.now()-new Date(d))/86400000);
+  return n===0?'Today':n===1?'1d ago':`${n}d ago`;
+}
+function detectCat(text,niche){
+  const t=text.toLowerCase();
+  const n=NICHES[niche];
+  if(!n)return n?.cats[0]?.id||'ehr';
+  for(const cat of n.cats){
+    const terms=cat.q.toLowerCase().split(' ');
+    if(terms.some(term=>t.includes(term)))return cat.id;
+  }
+  return n.cats[0].id;
+}
+function detectType(co,niche){
+  const c=co.toLowerCase();
+  if(/health|medical|hospital|clinic|care/.test(c))return'Health System';
+  if(/university|college/.test(c))return'University';
+  if(/federal|agency|department|dept|gov|state /.test(c))return'Government';
+  if(/epic|cerner|oracle|microsoft|cisco/.test(c))return'Vendor';
+  return NICHES[niche]?.empTypes[1]||'Employer';
+}
+function extractTags(title,desc){
+  const t=((title||'')+' '+(desc||'')).toLowerCase();
+  return['Epic','Cerner','SQL','Python','HIPAA','HL7','FHIR','Azure','AWS','Tableau','React','Java','Remote','Hybrid','Clearance']
+    .filter(x=>t.includes(x.toLowerCase())).slice(0,3);
+}
+async function loadJobs(query){
+  ST.loading=true;ST.error=null;
+  if(ST.activePage==='discover')renderDiscover();
+  try{ST.jobs=await fetchJobs(query);}catch(e){ST.error=e.message;}
+  ST.loading=false;
+  document.getElementById('snav-discover-count').textContent=ST.jobs.length||'—';
+  if(ST.activePage==='discover')renderDiscover();
+}
+
+/* ══════════════════════════════════════════════════════
+   APP NAVIGATION
+══════════════════════════════════════════════════════ */
+function appNav(page){
+  ST.activePage=page;
+  // Sidebar
+  document.querySelectorAll('.snav-btn').forEach(b=>b.classList.remove('active'));
+  const sb=document.getElementById('snav-'+page);
+  if(sb)sb.classList.add('active');
+  // Bottom nav
+  document.querySelectorAll('.abn-btn').forEach(b=>{
+    b.classList.remove('active');
+    const ind=b.querySelector('.abn-indicator');
+    if(ind)ind.style.display='none';
+    b.querySelector('.abn-label').style.color='#94a3b8';
+  });
+  const ab=document.getElementById('abn-'+page);
+  if(ab){
+    ab.classList.add('active');
+    const ind=ab.querySelector('.abn-indicator');
+    if(ind)ind.style.display='block';
+    ab.querySelector('.abn-label').style.color=NICHES[ST.activeNiche]?.accent||'var(--teal)';
+  }
+  closeSidebar();
+  renderApp();
+}
+function renderApp(){
+  ({discover:renderDiscover, saved:renderSaved, tracker:renderTracker, settings:renderSettings}[ST.activePage]||renderDiscover)();
+}
+function openSidebar(){document.getElementById('app-sidebar').classList.add('open');document.getElementById('sidebar-overlay').classList.add('show');}
+function closeSidebar(){document.getElementById('app-sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.remove('show');}
+
+/* ══════════════════════════════════════════════════════
+   SIDEBAR PLAN BAR
+══════════════════════════════════════════════════════ */
+function renderSidebarPlanBar(){
+  const limit=PLAN_LIMITS[ST.plan];
+  const tracked=ST.trackedCos.size;
+  const pct=limit===Infinity?100:Math.min(100,(tracked/limit)*100);
+  document.getElementById('sidebar-plan-bar').innerHTML=`
+    <div class="spb-label">
+      <span>${ST.plan.charAt(0).toUpperCase()+ST.plan.slice(1)} Plan</span>
+      <span>${tracked}/${limit===Infinity?'∞':limit} companies</span>
+    </div>
+    <div class="spb-track"><div class="spb-fill" style="width:${pct}%"></div></div>
+    ${ST.plan!=='enterprise'?`<button class="spb-upgrade" onclick="appNav('settings')">Upgrade Plan ↑</button>`:''}`;
+}
+
+/* ══════════════════════════════════════════════════════
+   DISCOVER PAGE
+══════════════════════════════════════════════════════ */
+function renderDiscover(){
+  const niche=NICHES[ST.activeNiche];
+  const lower=ST.searchQuery.toLowerCase();
+  const riMatch=lower.length>1?Object.entries(niche.roleIntel||{}).find(([k])=>lower.includes(k)):null;
+
+  const filtered=ST.jobs.filter(j=>{
+    const mc=!ST.selectedCat||j.category===ST.selectedCat;
+    const me=ST.selectedEmp==='All'||j.type===ST.selectedEmp;
+    const mq=!ST.searchQuery||j.title.toLowerCase().includes(lower)||j.company.toLowerCase().includes(lower);
+    return mc&&me&&mq;
+  });
+
+  const empHtml=niche.empTypes.map(t=>`<button class="fchip${ST.selectedEmp===t?' active':''}" onclick="setEmp('${esc(t)}')">${t}</button>`).join('');
+  const catHtml=niche.cats.map(c=>`
+    <button class="cat-card${ST.selectedCat===c.id?' active':''}" style="${ST.selectedCat===c.id?`border-color:${c.color};background:${c.color}18`:''}" onclick="setCat('${c.id}','${esc(c.q)}')">
+      <span class="cat-icon-lg">${c.icon}</span><span class="cat-lbl">${c.label}</span>
+    </button>`).join('');
+
+  const riHtml=riMatch?`<div class="ri-box">
+    <div class="ri-header"><span class="ri-badge">✨ Role Intelligence</span><span class="ri-sub">Expanded titles for "${esc(ST.searchQuery)}"</span></div>
+    <div class="ri-tags">${riMatch[1].map(r=>`<button class="ri-tag" onclick="applyRI('${esc(r)}')">${esc(r)}</button>`).join('')}</div>
+  </div>`:'';
+
+  let jobsHtml='';
+  if(ST.loading){
+    jobsHtml=`<div class="job-grid">${[1,2,3,4].map(()=>`<div class="skel"><div class="skel-line" style="height:10px;width:40%"></div><div class="skel-line" style="height:16px;width:78%"></div><div class="skel-line" style="height:10px;width:58%"></div><div class="skel-line" style="height:10px;width:48%"></div></div>`).join('')}</div>`;
+  } else if(filtered.length===0){
+    jobsHtml=`<div class="empty-state"><div class="empty-icon">🔍</div>No roles match your filters.<br/>Try a different search term or clear your filters.</div>`;
+  } else {
+    jobsHtml=`<div class="job-grid">${filtered.map(jCardHtml).join('')}</div>`;
+  }
+
+  document.getElementById('app-page').innerHTML=`
+    <div class="page-header">
+      <div class="page-title">${niche.icon} ${niche.name} Jobs</div>
+      <div class="page-sub">Live roles across North Carolina and remote · Powered by Role Intelligence</div>
+    </div>
+    <div class="search-row">
+      <div class="search-box">
+        <span class="search-icon">🔎</span>
+        <input class="search-input" id="s-inp" placeholder="Search titles, companies, skills…" value="${esc(ST.searchQuery)}"
+          oninput="onSearch(this.value)" onkeydown="if(event.key==='Enter')runSearch()"/>
+        ${ST.searchQuery?`<button class="search-clear" onclick="clearSearch()">✕</button>`:''}
+      </div>
+      <button class="search-go-btn" onclick="runSearch()">Search</button>
+    </div>
+    ${riHtml}
+    <div class="filter-row">${empHtml}</div>
+    <div class="sec-lbl">Role Types
+      ${ST.selectedCat?`<span class="sec-lbl-action" onclick="clearCat()">Clear filter ✕</span>`:''}
+    </div>
+    <div class="cat-grid">${catHtml}</div>
+    ${ST.error?errHtml(ST.error):''}
+    <div class="sec-lbl">${ST.loading?'Searching live roles…':`${filtered.length} live roles found`}</div>
+    ${jobsHtml}`;
+}
+
+/* ══════════════════════════════════════════════════════
+   SAVED PAGE
+══════════════════════════════════════════════════════ */
+function renderSaved(){
+  const saved=ST.jobs.filter(j=>ST.savedJobs.has(j.id));
+  document.getElementById('snav-saved-count').textContent=saved.length;
+  document.getElementById('app-page').innerHTML=`
+    <div class="page-header">
+      <div class="page-title">🔖 Saved Jobs</div>
+      <div class="page-sub">${saved.length} role${saved.length!==1?'s':''} bookmarked across all niches</div>
+    </div>
+    ${saved.length===0
+      ?`<div class="empty-state"><div class="empty-icon">🔖</div>No saved jobs yet.<br/>Bookmark roles from Discover to see them here.</div>`
+      :`<div class="job-grid">${saved.map(jCardHtml).join('')}</div>`}`;
+}
+
+/* ══════════════════════════════════════════════════════
+   COMPANY TRACKER PAGE
+══════════════════════════════════════════════════════ */
+function renderTracker(){
+  const limit=PLAN_LIMITS[ST.plan];
+  const tracked=ST.trackedCos.size;
+  const pct=limit===Infinity?100:Math.min(100,(tracked/limit)*100);
+  const atLimit=tracked>=limit&&limit!==Infinity;
+  document.getElementById('snav-tracker-count').textContent=tracked;
+
+  const coSearch=ST.coSearchQuery.toLowerCase();
+  const catalog=CO_CATALOG.filter(c=>!coSearch||c.name.toLowerCase().includes(coSearch)||c.type.toLowerCase().includes(coSearch)||c.loc.toLowerCase().includes(coSearch));
+
+  const catalogHtml=catalog.slice(0,12).map(co=>{
+    const isTracked=ST.trackedCos.has(co.id);
+    const disabled=!isTracked&&atLimit;
+    return`<div class="co-result-item">
+      <div class="co-result-logo" style="background:${co.color}">${co.logo}</div>
+      <div class="co-result-info">
+        <div class="co-result-name">${esc(co.name)}</div>
+        <div class="co-result-meta">${esc(co.type)} · ${esc(co.loc)}</div>
+      </div>
+      <button class="co-add-btn${isTracked?' added':''}" ${disabled?'disabled':''} onclick="toggleTracked(${co.id})">
+        ${isTracked?'✓ Tracking':'+ Track'}
+      </button>
+    </div>`;}).join('');
+
+  const trackedList=CO_CATALOG.filter(c=>ST.trackedCos.has(c.id)).map(co=>`
+    <div class="tracked-item">
+      <div class="tracked-logo" style="background:${co.color}">${co.logo}</div>
+      <div class="tracked-info">
+        <div class="tracked-name">${esc(co.name)}</div>
+        <div class="tracked-meta">${esc(co.type)}</div>
+      </div>
+      <button class="tracked-remove" onclick="toggleTracked(${co.id})" title="Remove">✕</button>
+    </div>`).join('');
+
+  const customTrackedIds=Array.from(ST.trackedCos).filter(id=>id>1000);
+  const customList=customTrackedIds.map(id=>{
+    const co=ST._customCos?.find(c=>c.id===id);
+    if(!co)return'';
+    return`<div class="tracked-item">
+      <div class="tracked-logo" style="background:#64748b">${co.logo}</div>
+      <div class="tracked-info">
+        <div class="tracked-name">${esc(co.name)}</div>
+        <div class="tracked-meta">${esc(co.type||'Custom')}</div>
+      </div>
+      <button class="tracked-remove" onclick="removeCustomCo(${co.id})" title="Remove">✕</button>
+    </div>`;}).join('');
+
+  document.getElementById('app-page').innerHTML=`
+    <div class="page-header">
+      <div class="page-title">🏢 Company Tracker</div>
+      <div class="page-sub">Track employers · get alerted when they post new roles</div>
+    </div>
+    <div class="tracker-layout">
+      <div>
+        <div class="sec-lbl">Search Employer Catalog</div>
+        <div class="co-search-box">
+          <input class="co-search-input" id="co-s-inp" placeholder="Search by name, type, location…" value="${esc(ST.coSearchQuery)}" oninput="onCoSearch(this.value)"/>
+        </div>
+        ${atLimit&&limit!==Infinity?`<div class="err-bar" style="background:#fffbeb;border:1px solid #fcd34d">⚠️ You've reached your limit of ${limit} companies on the <strong>${ST.plan}</strong> plan. <button onclick="appNav('settings')" style="color:var(--teal2);font-weight:700;margin-left:6px">Upgrade →</button></div>`:''}
+        <div class="co-results">${catalogHtml||'<div class="empty-state" style="padding:20px">No companies match your search.</div>'}</div>
+
+        <div class="custom-co-form">
+          <div class="custom-co-title">➕ Add Custom Company</div>
+          <div class="ccf-row">
+            <input class="ccf-input" id="cc-name" placeholder="Company name" maxlength="60"/>
+            <input class="ccf-input" id="cc-type" placeholder="Type (e.g. Health System)" maxlength="40" style="max-width:180px"/>
+          </div>
+          <div class="ccf-row">
+            <input class="ccf-input" id="cc-loc" placeholder="Location (e.g. Raleigh, NC)" maxlength="60"/>
+            <button class="ccf-add" onclick="addCustomCo()" ${atLimit?'disabled':''}>Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tracked-panel">
+        <div class="tracked-header">
+          <div class="tracked-title">My Tracked Companies</div>
+          <div class="tracked-count-badge">${tracked} / ${limit===Infinity?'∞':limit}</div>
+        </div>
+        <div class="tracked-limit-bar">
+          <div class="tl-label"><span>Plan: <strong>${ST.plan.charAt(0).toUpperCase()+ST.plan.slice(1)}</strong></span><span>${tracked} used</span></div>
+          <div class="tl-track"><div class="tl-fill" style="width:${pct}%;background:${pct>85?'var(--err)':pct>65?'var(--warn)':'var(--accent)'}"></div></div>
+        </div>
+        ${tracked===0
+          ?`<div class="tracked-empty">No companies tracked yet.<br/>Search the catalog and click <strong>+ Track</strong> to add employers.</div>`
+          :`<div class="tracked-list">${trackedList}${customList}</div>`}
+        ${ST.plan!=='enterprise'?`<div class="tracked-upgrade-banner">
+          <div class="tub-text">Track more employers with <strong style="color:#fff">${ST.plan==='free'?'Pro (25 companies)':'Enterprise (unlimited)'}</strong></div>
+          <button class="tub-btn" onclick="appNav('settings')">Upgrade →</button>
+        </div>`:''}
+      </div>
+    </div>`;
+}
+
+/* ══════════════════════════════════════════════════════
+   SETTINGS PAGE
+══════════════════════════════════════════════════════ */
+function renderSettings(){
+  const nicheToggles=Object.entries(NICHES).map(([id,n])=>`
+    <div class="sc-niche-row${ST.enabledNiches.includes(id)?' active':''}">
+      <div class="sc-niche-left">
+        <span class="sc-niche-icon">${n.icon}</span>
+        <span class="sc-niche-name">${n.name}</span>
+      </div>
+      <button class="sc-toggle ${ST.enabledNiches.includes(id)?'on':'off'}" onclick="toggleEnabledNiche('${id}')"></button>
+    </div>`).join('');
+
+  const planCards=Object.entries(PLAN_LIMITS).map(([id,limit])=>`
+    <div class="up-plan${ST.plan===id?' current':''}" onclick="setPlan('${id}')">
+      <div class="up-plan-name">${id.charAt(0).toUpperCase()+id.slice(1)}</div>
+      <div class="up-plan-price">${PLAN_PRICES[id]}</div>
+      <div class="up-plan-co-limit">🏢 ${limit===Infinity?'Unlimited':limit+' companies'}</div>
+    </div>`).join('');
+
+  document.getElementById('app-page').innerHTML=`
+    <div class="page-header">
+      <div class="page-title">⚙️ Settings</div>
+      <div class="page-sub">Manage your focus areas, plan, and preferences</div>
+    </div>
+    <div class="settings-grid">
+      <div class="settings-card">
+        <div class="sc-title">Focus Areas</div>
+        <div class="sc-sub">Toggle the niches you want to search. Active niches appear in the niche switcher.</div>
+        <div class="sc-niches">${nicheToggles}</div>
+      </div>
+      <div class="settings-card">
+        <div class="sc-title">Your Plan</div>
+        <div class="sc-sub">Current plan determines how many companies you can track. Upgrade to expand your tracker.</div>
+        <div class="plan-current-badge">✓ ${ST.plan.charAt(0).toUpperCase()+ST.plan.slice(1)} Plan · ${PLAN_PRICES[ST.plan]}</div>
+        <div class="upgrade-plan-grid">${planCards}</div>
+      </div>
+      <div class="settings-card">
+        <div class="sc-title">API Credentials</div>
+        <div class="sc-sub">Your Adzuna credentials power the live job feed. They are session-only and cleared on refresh.</div>
+        <div style="font-size:12px;color:var(--slate);background:var(--light);border-radius:8px;padding:10px 12px;line-height:1.65;margin-bottom:14px">
+          App ID: <strong>${ST.creds.appId?'••••'+ST.creds.appId.slice(-4):'Not set'}</strong><br/>
+          Key: <strong>${ST.creds.appKey?'Connected ✓':'Not set'}</strong>
+        </div>
+        <button style="font-size:13px;font-weight:700;color:var(--teal2);padding:8px 14px;border-radius:8px;background:rgba(11,191,184,.1)" onclick="goTo('screen-onboard');ST.obStep=3;renderOnboard()">Update Credentials</button>
+      </div>
+      <div class="settings-card">
+        <div class="sc-title">Location</div>
+        <div class="sc-sub">Jobs are currently scoped to North Carolina. Nationwide expansion is on the roadmap.</div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--navy);font-weight:600;background:var(--light);border-radius:8px;padding:11px 14px">
+          📍 North Carolina <span style="font-size:10px;color:var(--slate);font-weight:400;margin-left:4px">(more regions coming)</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ══════════════════════════════════════════════════════
+   EVENT HANDLERS
+══════════════════════════════════════════════════════ */
+function onSearch(v){ST.searchQuery=v;renderDiscover();}
+function runSearch(){if(ST.searchQuery.length>1)loadJobs(ST.searchQuery);}
+function clearSearch(){ST.searchQuery='';renderDiscover();}
+function applyRI(r){ST.searchQuery=r;loadJobs(r);}
+function setCat(id,q){ST.selectedCat=ST.selectedCat===id?null:id;ST.selectedCat?loadJobs(q):renderDiscover();}
+function clearCat(){ST.selectedCat=null;loadJobs(NICHES[ST.activeNiche].defaultQuery);}
+function setEmp(t){ST.selectedEmp=t;renderDiscover();}
+function toggleSave(id){
+  ST.savedJobs.has(id)?ST.savedJobs.delete(id):ST.savedJobs.add(id);
+  document.getElementById('snav-saved-count').textContent=ST.savedJobs.size;
+  if(ST.activePage==='saved')renderSaved();else renderDiscover();
+}
+function toggleTracked(id){
+  const limit=PLAN_LIMITS[ST.plan];
+  if(!ST.trackedCos.has(id)&&ST.trackedCos.size>=limit&&limit!==Infinity){
+    showModal(`<div style="font-family:var(--fd);font-size:17px;color:var(--navy);margin-bottom:8px">Company limit reached</div>
+      <div style="font-size:13px;color:var(--slate);margin-bottom:18px;line-height:1.6">Your <strong>${ST.plan}</strong> plan allows tracking up to <strong>${limit} companies</strong>. Upgrade to track more employers and never miss a role.</div>
+      <button class="pc-btn main" style="width:100%;margin-bottom:10px" onclick="appNav('settings');closeModal()">Upgrade Plan →</button>
+      <button onclick="closeModal()" style="width:100%;padding:10px;border-radius:10px;background:var(--light);font-weight:600;font-size:13px">Not now</button>`);
+    return;
+  }
+  ST.trackedCos.has(id)?ST.trackedCos.delete(id):ST.trackedCos.add(id);
+  renderSidebarPlanBar();
+  renderTracker();
+}
+function onCoSearch(v){ST.coSearchQuery=v;renderTracker();}
+function toggleEnabledNiche(id){
+  const i=ST.enabledNiches.indexOf(id);
+  if(i>-1){if(ST.enabledNiches.length===1)return;ST.enabledNiches.splice(i,1);}
+  else ST.enabledNiches.push(id);
+  if(!ST.enabledNiches.includes(ST.activeNiche))ST.activeNiche=ST.enabledNiches[0];
+  applyNicheTheme();renderSettings();
+}
+function setPlan(p){
+  ST.plan=p;renderSidebarPlanBar();renderSettings();
+}
+function addCustomCo(){
+  const name=document.getElementById('cc-name')?.value?.trim();
+  const type=document.getElementById('cc-type')?.value?.trim()||'Custom';
+  const loc=document.getElementById('cc-loc')?.value?.trim()||'';
+  if(!name)return;
+  const limit=PLAN_LIMITS[ST.plan];
+  if(ST.trackedCos.size>=limit&&limit!==Infinity){toggleTracked(-1);return;}
+  if(!ST._customCos)ST._customCos=[];
+  const id=1001+ST._customCos.length;
+  const logo=name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  ST._customCos.push({id,name:sanitize(name),type:sanitize(type),loc:sanitize(loc),logo,color:'#64748b'});
+  ST.trackedCos.add(id);
+  renderSidebarPlanBar();renderTracker();
+}
+function removeCustomCo(id){ST.trackedCos.delete(id);renderSidebarPlanBar();renderTracker();}
+
+/* ══════════════════════════════════════════════════════
+   CARD & ERROR HTML
+══════════════════════════════════════════════════════ */
+function jCardHtml(j){
+  const niche=NICHES[j.niche||ST.activeNiche];
+  const cat=niche?.cats.find(c=>c.id===j.category);
+  const sv=ST.savedJobs.has(j.id);
+  return`<div class="job-card">
+    <div class="jc-top"><span class="jc-dot" style="background:${cat?.color||'#888'}"></span><span class="jc-posted">${esc(j.posted)}</span></div>
+    <div class="jc-title">${esc(j.title)}</div>
+    <div class="jc-meta"><span class="jc-co">${esc(j.company)}</span><span class="jc-sep">·</span><span class="jc-type">${esc(j.type)}</span></div>
+    <div class="jc-loc">📍 ${esc(j.location)}</div>
+    ${j.description?`<div class="jc-desc">${esc(j.description)}</div>`:''}
+    <div class="jc-foot">
+      <span class="jc-sal">${esc(j.salary)}</span>
+      <div class="jc-tags">${(j.tags||[]).map(t=>`<span class="jc-tag">${t}</span>`).join('')}</div>
+      <button class="jc-save${sv?' on':''}" onclick="toggleSave('${j.id}')">${sv?'🔖':'🏷'}</button>
+      ${j.url&&j.url!=='#'?`<a class="jc-apply" href="${j.url}" target="_blank" rel="noopener noreferrer">Apply ↗</a>`:''}
+    </div>
+  </div>`;
+}
+function errHtml(e){
+  const m={AUTH_FAILED:{i:'🔐',t:'Invalid credentials. Check your App ID and Key.',bg:'#fef2f2',b:'#fca5a5'},RATE_LIMITED:{i:'⏱',t:'Too many requests — please wait a moment.',bg:'#fffbeb',b:'#fcd34d'}};
+  const v=m[e]||{i:'⚠️',t:`Error: ${e}`,bg:'#fef2f2',b:'#fca5a5'};
+  return`<div class="err-bar" style="background:${v.bg};border:1px solid ${v.b}">${v.i} ${esc(v.t)}</div>`;
+}
+
+/* ══════════════════════════════════════════════════════
+   MODAL
+══════════════════════════════════════════════════════ */
+function showModal(html){
+  let el=document.getElementById('rs-modal');
+  if(!el){
+    el=document.createElement('div');el.id='rs-modal';
+    el.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px';
+    document.body.appendChild(el);
+  }
+  el.innerHTML=`<div style="background:#fff;border-radius:20px;padding:26px;max-width:380px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,.25);animation:fadeUp .25s ease">${html}</div>`;
+  el.style.display='flex';
+}
+function closeModal(){const el=document.getElementById('rs-modal');if(el)el.style.display='none';}
+
+/* ══════════════════════════════════════════════════════
+   LANDING UTILS
+══════════════════════════════════════════════════════ */
+function joinWL(){
+  const email=document.getElementById('wl-email').value;
+  if(!email||!email.includes('@'))return;
+  document.querySelector('.wl-form').style.display='none';
+  document.getElementById('wl-out').textContent=email;
+  document.getElementById('wl-success').style.display='block';
+}
+
+/* ══════════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded',()=>{
+  // Show landing by default (already active in HTML)
+});
+</script>
+</body>
+</html>
